@@ -1,0 +1,248 @@
+/* Base Styles */
+.promotionalBanners {
+  padding: 4rem 0;
+  background-color: #f9f9f9;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Main Banner */
+.mainBanner {
+  position: relative;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem;
+}
+
+.mainBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+}
+
+.mainBanner.dark::before {
+  background: linear-gradient(to right, rgba(0,0,0,0.6), transparent);
+}
+
+.mainBanner.light::before {
+  background: linear-gradient(to right, rgba(255,255,255,0.3), transparent);
+}
+
+/* Secondary Banners */
+.secondaryBanners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.secondaryBanner {
+  position: relative;
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.secondaryBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.2);
+}
+
+.secondaryBanner.dark::before {
+  background: rgba(0,0,0,0.4);
+}
+
+.secondaryBanner.light::before {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Banner Content */
+.bannerContent {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+}
+
+.bannerContent.left {
+  margin-right: auto;
+  text-align: left;
+}
+
+.bannerContent.right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.bannerContent.center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.bannerSubtitle {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.light .bannerSubtitle {
+  color: rgba(0,0,0,0.8);
+}
+
+.dark .bannerSubtitle {
+  color: rgba(255,255,255,0.8);
+}
+
+.bannerTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.light .bannerTitle {
+  color: #111;
+}
+
+.dark .bannerTitle {
+  color: #fff;
+}
+
+.bannerDescription {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.light .bannerDescription {
+  color: #333;
+}
+
+.dark .bannerDescription {
+  color: rgba(255,255,255,0.9);
+}
+
+.bannerButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.light .bannerButton {
+  background-color: #111;
+  color: #fff;
+  border: 2px solid #111;
+}
+
+.dark .bannerButton {
+  background-color: #b8860b;
+  color: #fff;
+  border: 2px solid #b8860b;
+}
+
+.bannerButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.buttonIcon {
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.bannerButton:hover .buttonIcon {
+  transform: translateX(3px);
+}
+
+/* Responsive Styles */
+@media (max-width: 1200px) {
+  .mainBanner {
+    height: 400px;
+  }
+  
+  .secondaryBanners {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .mainBanner {
+    padding: 0 2rem;
+  }
+  
+  .bannerTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .promotionalBanners {
+    padding: 3rem 0;
+  }
+  
+  .mainBanner {
+    height: 350px;
+  }
+  
+  .secondaryBanners {
+    grid-template-columns: 1fr;
+  }
+  
+  .secondaryBanner {
+    height: 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .mainBanner {
+    height: 300px;
+    padding: 0 1.5rem;
+  }
+  
+  .bannerTitle {
+    font-size: 1.8rem;
+  }
+  
+  .bannerDescription {
+    font-size: 1rem;
+  }
+  
+  .bannerButton {
+    padding: 0.6rem 1.5rem;
+  }
+}
